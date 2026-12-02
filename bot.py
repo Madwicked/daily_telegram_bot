@@ -1,6 +1,6 @@
 import os
 import requests
-from datetime import datetime
+from datetime import datetime, timezone
 
 TOKEN = os.getenv("BOT_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
@@ -15,7 +15,9 @@ TEXT = (
 )
 
 
-if datetime.utcnow().weekday() != 6:
+if datetime.now(timezone.utc).weekday() != 6:
+    print(f"Workflow started: {datetime.now(timezone.utc).isoformat()}")
+
     r = requests.post(
         f"https://api.telegram.org/bot{TOKEN}/sendMessage",
         data={
@@ -25,4 +27,12 @@ if datetime.utcnow().weekday() != 6:
         },
         timeout=10,
     )
-    print(f"Telegram status: {r.status_code}")
+
+    r.raise_for_status()
+    result = r.json()
+
+    sent_at = datetime.fromtimestamp(
+        result["result"]["date"], timezone.utc
+    )
+
+    print(f"Telegram message sent: {sent_at.isoformat()}")
