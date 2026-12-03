@@ -3,7 +3,7 @@ name: Daily Telegram Bot
 
 on:
   schedule:
-    - cron: '00 19 * * 1-6'
+    - cron: '07 19 * * 1-6'
   workflow_dispatch:
 
 permissions:
